@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Price × KG Calculator</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .calculator {
+        background: white;
+        padding: 20px;
+        width: 320px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 10px;
+        color: #007bff;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    button {
+        width: 95%;
+        background: #28a745;
+        padding: 10px;
+        color: white;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #218838;
+    }
+
+    .result {
+        margin-top: 15px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h2>LungtauPa</h2>
+    <h3>Price × KG Calculator</h3>
+
+    <input type="number" id="price" placeholder="Enter price (₹)">
+    <input type="number" id="kg" placeholder="Enter KG">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<!-- 🔊 Sound Effect -->
+<audio id="clickSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-hard-typewriter-click-1114.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function calculate() {
+    // Play sound
+    document.getElementById("clickSound").play();
+
+    let price = document.getElementById("price").value;
+    let kg = document.getElementById("kg").value;
+
+    if (price === "" || kg === "") {
+        document.getElementById("result").innerHTML = "Enter both values!";
+        return;
+    }
+
+    let total = price * kg;
+    document.getElementById("result").innerHTML = "Total: ₹ " + total;
+}
+</script>
+
+</body>
+</html>
